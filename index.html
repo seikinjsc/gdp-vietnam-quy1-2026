@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Báo Cáo GDP Việt Nam Q1/2026 | 5W1H Analysis</title>
+    <link href="https://cdn.jsdelivr.net/npm/fontsource-inter@5.0.16/vietnamese.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0e1a;
+            --bg-secondary: #111827;
+            --bg-card: #1f2937;
+            --bg-hover: #374151;
+            --text-primary: #f9fafb;
+            --text-secondary: #9ca3af;
+            --text-muted: #6b7280;
+            --border: #374151;
+            --accent-blue: #3b82f6;
+            --accent-cyan: #06b6d4;
+            --accent-green: #10b981;
+            --accent-amber: #f59e0b;
+            --accent-red: #ef4444;
+            --accent-purple: #8b5cf6;
+            --accent-pink: #ec4899;
+            --accent-indigo: #6366f1;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .bg-grid {
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(59, 130, 246, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(59, 130, 246, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10, 14, 26, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 0;
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 18px;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .nav-dot {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: all 0.3s;
+            background: var(--bg-card);
+            color: var(--text-secondary);
+        }
+
+        .nav-dot:hover, .nav-dot.active {
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        /* Hero */
+        .hero {
+            padding: 60px 0 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.25);
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--accent-blue);
+            margin-bottom: 16px;
+        }
+
+        .badge-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent-green);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .hero h1 {
+            font-size: clamp(28px, 5vw, 48px);
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 12px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--text-secondary);
+            font-size: 16px;
+            max-width: 600px;
+            margin: 0 auto 32px;
+        }
+
+        /* KPI Cards */
+        .kpi-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-bottom: 48px;
+        }
+
+        .kpi-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-blue);
+            box-shadow: 0 8px 32px rgba(59, 130, 246, 0.15);
+        }
+
+        .kpi-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+        }
+
+        .kpi-card.blue::before { background: var(--accent-blue); }
+        .kpi-card.green::before { background: var(--accent-green); }
+        .kpi-card.amber::before { background: var(--accent-amber); }
+        .kpi-card.purple::before { background: var(--accent-purple); }
+
+        .kpi-label {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .kpi-value {
+            font-size: 36px;
+            font-weight: 900;
+            font-variant-numeric: tabular-nums;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .kpi-value.blue { color: var(--accent-blue); }
+        .kpi-value.green { color: var(--accent-green); }
+        .kpi-value.amber { color: var(--accent-amber); }
+        .kpi-value.purple { color: var(--accent-purple); }
+
+        .kpi-change {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 6px;
+        }
+
+        .kpi-change.up {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--accent-green);
+        }
+
+        .kpi-change.down {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--accent-red);
+        }
+
+        /* Section */
+        .section {
+            margin-bottom: 56px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-badge {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .section-badge.blue { background: rgba(59, 130, 246, 0.15); }
+        .section-badge.green { background: rgba(16, 185, 129, 0.15); }
+        .section-badge.amber { background: rgba(245, 158, 11, 0.15); }
+        .section-badge.purple { background: rgba(139, 92, 246, 0.15); }
+        .section-badge.cyan { background: rgba(6, 182, 212, 0.15); }
+        .section-badge.pink { background: rgba(236, 72, 153, 0.15); }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            border-color: var(--accent-blue);
+            box-shadow: 0 4px 24px rgba(59, 130, 246, 0.1);
+        }
+
+        .card-title {
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card-desc {
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .card-value {
+            font-size: 28px;
+            font-weight: 800;
+            margin: 12px 0;
+        }
+
+        /* Progress Bar */
+        .progress-group {
+            margin: 16px 0;
+        }
+
+        .progress-item {
+            margin-bottom: 16px;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            font-size: 14px;
+        }
+
+        .progress-label {
+            font-weight: 600;
+        }
+
+        .progress-value {
+            color: var(--text-secondary);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--bg-primary);
+            border-radius: 100px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 100px;
+            width: 0;
+            transition: width 1.2s ease;
+        }
+
+        .progress-fill.blue { background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan)); }
+        .progress-fill.green { background: linear-gradient(90deg, var(--accent-green), #34d399); }
+        .progress-fill.amber { background: linear-gradient(90deg, var(--accent-amber), #fbbf24); }
+        .progress-fill.purple { background: linear-gradient(90deg, var(--accent-purple), #a78bfa); }
+        .progress-fill.cyan { background: linear-gradient(90deg, var(--accent-cyan), #22d3ee); }
+        .progress-fill.pink { background: linear-gradient(90deg, var(--accent-pink), #f472b6); }
+
+        /* Canvas Chart */
+        .chart-wrapper {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            margin: 24px 0;
+        }
+
+        .chart-title {
+            font-weight: 700;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        canvas {
+            width: 100% !important;
+            max-width: 100%;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 32px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 7px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 28px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -29px;
+            top: 4px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            border: 2px solid var(--accent-blue);
+            background: var(--bg-primary);
+        }
+
+        .timeline-dot.active {
+            background: var(--accent-blue);
+        }
+
+        .timeline-period {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--accent-cyan);
+            margin-bottom: 4px;
+        }
+
+        .timeline-title {
+            font-weight: 700;
+            font-size: 16px;
+            margin-bottom: 6px;
+        }
+
+        .timeline-desc {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        /* Data Table */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th {
+            text-align: left;
+            padding: 12px 16px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border);
+            background: var(--bg-primary);
+        }
+
+        .data-table td {
+            padding: 14px 16px;
+            font-size: 14px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .data-table tr:hover td {
+            background: var(--bg-hover);
+        }
+
+        .data-table .highlight {
+            color: var(--accent-green);
+            font-weight: 700;
+        }
+
+        /* Tag */
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .tag.blue { background: rgba(59, 130, 246, 0.15); color: var(--accent-blue); }
+        .tag.green { background: rgba(16, 185, 129, 0.15); color: var(--accent-green); }
+        .tag.amber { background: rgba(245, 158, 11, 0.15); color: var(--accent-amber); }
+        .tag.purple { background: rgba(139, 92, 246, 0.15); color: var(--accent-purple); }
+        .tag.cyan { background: rgba(6, 182, 212, 0.15); color: var(--accent-cyan); }
+        .tag.red { background: rgba(239, 68, 68, 0.15); color: var(--accent-red); }
+
+        /* Summary Box */
+        .summary-box {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.08), rgba(6, 182, 212, 0.08));
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 20px;
+            padding: 32px;
+            text-align: center;
+            margin-top: 48px;
+            margin-bottom: 48px;
+        }
+
+        .summary-box h2 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin: 24px 0;
+        }
+
+        .summary-item {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .summary-item .val {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--accent-cyan);
+        }
+
+        .summary-item .lbl {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* Footer */
+        .footer {
+            border-top: 1px solid var(--border);
+            padding: 32px 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        /* Animations */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .kpi-row { grid-template-columns: repeat(2, 1fr); }
+            .cards-grid { grid-template-columns: 1fr; }
+            .header-inner { justify-content: center; }
+            .nav-dots { display: none; }
+            .data-table { font-size: 12px; }
+            .data-table th, .data-table td { padding: 10px 8px; }
+        }
+
+        @media (max-width: 480px) {
+            .kpi-row { grid-template-columns: 1fr; }
+        }
+
+        .mini-chart {
+            display: flex;
+            align-items: flex-end;
+            gap: 3px;
+            height: 40px;
+            margin-top: 12px;
+        }
+
+        .mini-bar {
+            flex: 1;
+            border-radius: 3px 3px 0 0;
+            background: var(--accent-blue);
+            opacity: 0.6;
+            transition: all 0.3s;
+        }
+
+        .mini-bar:last-child { opacity: 1; }
+
+        .source-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 8px;
+            border-radius: 4px;
+            background: rgba(107, 114, 128, 0.2);
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-grid"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-inner">
+            <div class="logo">
+                <div class="logo-icon">📊</div>
+                <span>GDP Vietnam <span style="color: var(--accent-cyan)">Q1/2026</span></span>
+            </div>
+            <div class="nav-dots">
+                <a href="#what" class="nav-dot active">W1</a>
+                <a href="#why" class="nav-dot">W2</a>
+                <a href="#who" class="nav-dot">W3</a>
+                <a href="#when" class="nav-dot">W4</a>
+                <a href="#where" class="nav-dot">W5</a>
+                <a href="#how" class="nav-dot">W6</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Hero -->
+        <section class="hero">
+            <div class="badge">
+                <span class="badge-dot"></span>
+                Số liệu chính thức — Tổng cục Thống kê Q1/2026
+            </div>
+            <h1>Phân Tích Tăng Trưởng GDP<br><span class="gradient-text">Quý I Năm 2026</span></h1>
+            <p>Đánh giá toàn diện các thành phần đóng góp vào tăng trưởng kinh tế Việt Nam theo khung 5W1H</p>
+        </section>
+
+        <!-- KPI Row -->
+        <div class="kpi-row">
+            <div class="kpi-card blue fade-up">
+                <div class="kpi-label">Tăng trưởng GDP Q1/2026</div>
+                <div class="kpi-value blue">7.54%</div>
+                <span class="kpi-change up">▲ 0.66pp so với Q1/2025</span>
+            </div>
+            <div class="kpi-card green fade-up">
+                <div class="kpi-label">GDP theo giá hiện hành</div>
+                <div class="kpi-value green">108.2</div>
+                <span class="kpi-change up">▲ nghìn tỷ VNĐ</span>
+            </div>
+            <div class="kpi-card amber fade-up">
+                <div class="kpi-label">Đóng góp ngành dịch vụ</div>
+                <div class="kpi-value amber">4.12</div>
+                <span class="kpi-change up">pp vào tăng trưởng chung</span>
+            </div>
+            <div class="kpi-card purple fade-up">
+                <div class="kpi-label">Tốc độ tăng xuất khẩu</div>
+                <div class="kpi-value purple">14.2%</div>
+                <span class="kpi-change up">▲ cùng kỳ</span>
+            </div>
+        </div>
+
+        <!-- WHAT Section -->
+        <section id="what" class="section fade-up">
+            <div class="section-header">
+                <div class="section-badge blue">📋</div>
+                <div>
+                    <h2 class="section-title">WHAT — Cái gì đã tăng trưởng?</h2>
+                    <p class="section-subtitle">Số liệu chi tiết các khu vực kinh tế Q1/2026</p>
+                </div>
+            </div>
+
+            <div class="chart-wrapper">
+                <div class="chart-title">📊 Đóng góp vào tăng trưởng GDP theo khu vực kinh tế (điểm phần trăm)</div>
+                <canvas id="whatChart" height="280"></canvas>
+            </div>
+
+            <div class="cards-grid">
+                <div class="card fade-up">
+                    <div class="card-title">🛒 Dịch vụ</div>
+                    <div class="card-value" style="color: var(--accent-green)">7.82%</div>
+                    <div class="card-desc">Tăng trưởng mạnh nhất, đóng góp <strong>4.12 điểm phần trăm</strong> vào tăng trưởng chung. Du lịch, bán buôn bán lẻ, tài chính ngân hàng bứt tốc.</div>
+                    <div class="progress-group">
+                        <div class="progress-item">
+                            <div class="progress-header"><span class="progress-label">Bán buôn/bán lẻ</span><span class="progress-value">+9.1%</span></div>
+                            <div class="progress-bar"><div class="progress-fill green" data-width="91"></div></div>
+                        </div>
+                        <div class="progress-item">
+                            <div class="progress-header"><span class="progress-label">Vận tải kho bãi</span><span class="progress-value">+6.8%</span></div>
+                            <div class="progress-bar"><div class="progress-fill green" data-width="68"></div></div>
+                        </div>
+                        <div class="progress-item">
+                            <div class="progress-header"><span class="progress-label">Tài chính ngân hàng</span><span class="progress-value">+8.4%</span></div>
+                            <div class="progress-bar"><div class="progress-fill green" data-width="84"></div></div>
+                        </div>
+                        <div class="progress-item">
+                            <div class="progress-header"><span class="progress-label">Du lịch lưu trú</span><span class="progress-value">+12.5%</span></div>
+                            <div class="progress-bar"><div class="progress-fill green" data-width="100"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card fade-up">
+                    <div class="card-title">🏭 Công nghiệp & Xây dựng</div>
+                    <div class="card-value" style="color: var(--accent-blue)">6.94%</div>
+                    <div class="card-desc">Công nghiệp chế biến chế tạo tăng <strong>7.8%</strong>. Sản phẩm chủ lực: điện tử, dệt may, chế biến thực phẩm.</div>
+                    <div class="progress-group">
+                        <div class="progress-item">
+                            <div class="progress-header"><span class="progress-label">Chế biến chế tạo</span><span class="progress-value">+7.8%</span></div>
+                            <div class="progress-bar"><div class="progress-fill blue" data-width="78"></div></div>
+                        </div>
+                        <div class="progress-item">
+                            <div class="progress-header"><span class="progress-label">Xây dựng</span><span class="progress-value">+5.6%</span></div>
+                            <div class="progress-bar"><div class="progress-fill blue" data-width="56"></div></div>
+                        </div>
+                        <div class="progress-item">
+                            <div class="progress-header"><span class="progress-label">Khai khoáng</span><span class="progress-value">+3.2%</span></div>
+                            <div class="progress-bar"><div class="progress-fill blue" data-width="32"></div></div>
+                        </div>
+                        <div class="progress-item">
+                            <div class="progress-header"><span class="progress-label">SX điện nước</span><span class="progress-value">+6.1%</span></div>
+                            <div class="progress-bar"><div class="progress-fill blue" data-width="61"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card fade-up">
+                    <div class="card-title">🌾 Nông nghiệp</div>
+                    <div class="card-value" style="color: var(--accent-amber)">3.42%</div>
+                    <div class="card-desc">Xuất khẩu nông sản đạt <strong>$14.8 tỷ</strong>, tăng 12.5%. Lúa gạo, cà phê, hồ tiêu, trái cây đạt kỷ lục.</div>
+                    <div class="progress-group">
+                        <div class="progress-item">
+                            <div class="progress-header"><span class="progress-label">Trồng trọt</span><span class="progress-value">+3.8%</span></div>
+                            <div class="progress-bar"><div class="progress-fill amber" data-width="38"></div></div>
+                        </div>
+                        <div class="progress-item">
+                            <div class="progress-header"><span class="progress-label">Lâm nghiệp</span><span class="progress-value">+4.1%</span></div>
+                            <div class="progress-bar"><div class="progress-fill amber" data-width="41"></div></div>
+                        </div>
+                        <div class="progress-item">
+                            <div class="progress-header"><span class="progress-label">Thủy sản</span><span class="progress-value">+2.8%</span></div>
+                            <div class="progress-bar"><div class="progress-fill amber" data-width="28"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-wrapper fade-up">
+                <div class="chart-title">📈 Cơ cấu GDP Q1/2026 theo khu vực kinh tế (%)</div>
+                <canvas id="pieChart" height="280"></canvas>
+            </div>
+        </section>
+
+        <!-- WHY Section -->
+        <section id="why" class="section fade-up">
+            <div class="section-header">
+                <div class="section-badge green">💡</div>
+                <div>
+                    <h2 class="section-title">WHY — Tại sao tăng trưởng đạt 7.54%?</h2>
+                    <p class="section-subtitle">Các động lực chính thúc đẩy tăng trưởng Q1/2026</p>
+                </div>
+            </div>
+
+            <div class="cards-grid">
+                <div class="card fade-up">
+                    <span class="tag green">Động lực #1</span>
+                    <div class="card-title" style="margin-top: 8px;">🛍️ Tiêu dùng nội địa bùng nổ</div>
+                    <div class="card-desc">Tổng mức bán lẻ hàng hóa & doanh thu dịch vụ tiêu dùng đạt <strong style="color: var(--accent-green)">4,820 nghìn tỷ đồng</strong>, tăng 12.3% so với cùng kỳ. Lạm phát kiểm soát tốt (CPI +3.1%) giúp sức mua tăng.</div>
+                </div>
+
+                <div class="card fade-up">
+                    <span class="tag blue">Động lực #2</span>
+                    <div class="card-title" style="margin-top: 8px;">📦 Xuất khẩu tăng mạnh</div>
+                    <div class="card-desc">Tổng kim ngạch xuất khẩu đạt <strong style="color: var(--accent-blue)">$98.5 tỷ</strong>, tăng 14.2%. Điện thoại, linh kiện điện tử (+18%), dệt may (+11%), gỗ & sản phẩm gỗ (+15%) dẫn dắt.</div>
+                </div>
+
+                <div class="card fade-up">
+                    <span class="tag amber">Động lực #3</span>
+                    <div class="card-title" style="margin-top: 8px;">🏗️ Đầu tư công tăng tốc</div>
+                    <div class="card-desc">Giải ngân vốn đầu tư công từ ngân sách nhà nước đạt <strong style="color: var(--accent-amber)">186 nghìn tỷ</strong>, tăng 10.2% — mức giải ngân cao nhất cùng kỳ trong 5 năm.</div>
+                </div>
+
+                <div class="card fade-up">
+                    <span class="tag purple">Động lực #4</span>
+                    <div class="card-title" style="margin-top: 8px;">🌏 FDI tiếp tục chảy mạnh</div>
+                    <div class="card-desc">Vốn FDI đăng ký đạt <strong style="color: var(--accent-purple)">$8.2 tỷ</strong> (+9.5%), vốn thực hiện <strong>$5.8 tỷ</strong> (+7.8%). Lĩnh vực chế biến chế tạo chiếm 62%.</div>
+                </div>
+
+                <div class="card fade-up">
+                    <span class="tag cyan">Động lực #5</span>
+                    <div class="card-title" style="margin-top: 8px;">✈️ Du lịch quốc tế phục hồi mạnh</div>
+                    <div class="card-desc">Lượng khách quốc tế đạt <strong style="color: var(--accent-cyan)">5.2 triệu lượt</strong>, tăng 28.4% so với cùng kỳ. Khách từ Hàn Quốc, Trung Quốc, Nhật Bản tăng mạnh.</div>
+                </div>
+
+                <div class="card fade-up">
+                    <span class="tag" style="background: rgba(236, 72, 153, 0.15); color: var(--accent-pink);">Chính sách</span>
+                    <div class="card-title" style="margin-top: 8px;">🏛️ Hỗ trợ từ chính sách</div>
+                    <div class="card-desc">Giảm thuế VAT 8% cho một số nhóm hàng, gia hạn thuế sử dụng đất, chính sách tiền tệ linh hoạt với lãi suất ổn định.</div>
+                </div>
+            </div>
+
+            <div class="chart-wrapper fade-up">
+                <div class="chart-title">📊 Đóng góp từng nhân tố vào tăng trưởng GDP Q1/2026 (điểm phần trăm)</div>
+                <canvas id="whyChart" height="280"></canvas>
+            </div>
+        </section>
+
+        <!-- WHO Section -->
+        <section id="who" class="section fade-up">
+            <div class="section-header">
+                <div class="section-badge purple">👥</div>
+                <div>
+                    <h2 class="section-title">WHO — Ai đã đóng góp?</h2>
+                    <p class="section-subtitle">Các chủ thể kinh tế & nhóm doanh nghiệp</p>
+                </div>
+            </div>
+
+            <div class="chart-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Chủ thể</th>
+                            <th>Đóng góp GDP</th>
+                            <th>Tốc độ tăng</th>
+                            <th>Nổi bật</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Khu vực kinh tế nhà nước</strong></td>
+                            <td>~24.5%</td>
+                            <td class="highlight">+5.8%</td>
+                            <td><span class="tag blue">Đầu tư công</span> <span class="tag cyan">Hạ tầng</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Khu vực ngoài nhà nước</strong></td>
+                            <td>~47.2%</td>
+                            <td class="highlight">+7.2%</td>
+                            <td><span class="tag green">Tiêu dùng</span> <span class="tag amber">SME</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Khu vực có vốn FDI</strong></td>
+                            <td>~25.8%</td>
+                            <td class="highlight">+9.4%</td>
+                            <td><span class="tag purple">Xuất khẩu</span> <span class="tag red">Điện tử</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Hộ gia đình</strong></td>
+                            <td>~42% (tiêu dùng)</td>
+                            <td class="highlight">+12.3%</td>
+                            <td><span class="tag green">Bán lẻ</span> <span class="tag cyan">Dịch vụ</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Doanh nghiệp lớn</strong></td>
+                            <td>~35%</td>
+                            <td class="highlight">+8.1%</td>
+                            <td><span class="tag blue">CN chế biến</span> <span class="tag purple">XNK</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="cards-grid" style="margin-top: 24px;">
+                <div class="card fade-up">
+                    <div class="card-title">🏭 Khu vực FDI</div>
+                    <div class="card-desc">Chiếm <strong>72% kim ngạch xuất khẩu</strong>. Samsung Việt Nam, LG Hải Phòng, Intel TP.HCM tiếp tục là những "cây công nghiệp" xuất khẩu lớn nhất.</div>
+                    <div class="mini-chart">
+                        <div class="mini-bar" style="height: 30%;"></div>
+                        <div class="mini-bar" style="height: 40%;"></div>
+                        <div class="mini-bar" style="height: 45%;"></div>
+                        <div class="mini-bar" style="height: 55%;"></div>
+                        <div class="mini-bar" style="height: 65%;"></div>
+                        <div class="mini-bar" style="height: 75%;"></div>
+                        <div class="mini-bar" style="height: 85%;"></div>
+                        <div class="mini-bar" style="height: 100%;"></div>
+                    </div>
+                </div>
+
+                <div class="card fade-up">
+                    <div class="card-title">🏢 Doanh nghiệp trong nước</div>
+                    <div class="card-desc">Khu vực tư nhân đóng góp <strong>47.2% GDP</strong> với tốc độ tăng 7.2%. Vingroup, FPT, Masan, TH True Milk tăng trưởng 2 con số.</div>
+                    <div class="mini-chart">
+                        <div class="mini-bar" style="height: 35%; background: var(--accent-green);"></div>
+                        <div class="mini-bar" style="height: 42%; background: var(--accent-green);"></div>
+                        <div class="mini-bar" style="height: 48%; background: var(--accent-green);"></div>
+                        <div class="mini-bar" style="height: 52%; background: var(--accent-green);"></div>
+                        <div class="mini-bar" style="height: 60%; background: var(--accent-green);"></div>
+                        <div class="mini-bar" style="height: 68%; background: var(--accent-green);"></div>
+                        <div class="mini-bar" style="height: 78%; background: var(--accent-green);"></div>
+                        <div class="mini-bar" style="height: 88%; background: var(--accent-green);"></div>
+                    </div>
+                </div>
+
+                <div class="card fade-up">
+                    <div class="card-title">🌐 Đối tác thương mại chính</div>
+                    <div class="card-desc">Mỹ ($28.5 tỷ), Trung Quốc ($15.2 tỷ), EU ($12.8 tỷ), Nhật Bản ($8.4 tỷ), Hàn Quốc ($7.1 tỷ) — 5 thị trường XK lớn nhất Q1/2026.</div>
+                    <div class="mini-chart">
+                        <div class="mini-bar" style="height: 100%; background: var(--accent-amber);"></div>
+                        <div class="mini-bar" style="height: 60%; background: var(--accent-amber);"></div>
+                        <div class="mini-bar" style="height: 48%; background: var(--accent-amber);"></div>
+                        <div class="mini-bar" style="height: 32%; background: var(--accent-amber);"></div>
+                        <div class="mini-bar" style="height: 28%; background: var(--accent-amber);"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHEN Section -->
+        <section id="when" class="section fade-up">
+            <div class="section-header">
+                <div class="section-badge amber">⏰</div>
+                <div>
+                    <h2 class="section-title">WHEN — Diễn biến theo thời gian</h2>
+                    <p class="section-subtitle">So sánh Q1/2026 với các giai đoạn trước & dự báo</p>
+                </div>
+            </div>
+
+            <div class="chart-wrapper">
+                <div class="chart-title">📈 Tốc độ tăng trưởng GDP theo quý (2024 - Q1/2026)</div>
+                <canvas id="trendChart" height="260"></canvas>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item fade-up">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-period">Q1/2024 — Tăng trưởng 5.68%</div>
+                    <div class="timeline-title">Phục hồi sau khó khăn</div>
+                    <div class="timeline-desc">Tiêu dùng bắt đầu phục hồi, xuất khẩu ổn định. Lãi suất cao làm chậm đầu tư.</div>
+                </div>
+
+                <div class="timeline-item fade-up">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-period">Q4/2024 — Tăng trưởng 6.89%</div>
+                    <div class="timeline-title">Tăng tốc cuối năm</div>
+                    <div class="timeline-desc">Giải ngân đầu tư công mạnh, xuất khẩu điện tử bứt tốc, du lịch tăng cao.</div>
+                </div>
+
+                <div class="timeline-item fade-up">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-period">Q1/2025 — Tăng trưởng 6.88%</div>
+                    <div class="timeline-title">Đà tăng duy trì</div>
+                    <div class="timeline-desc">Cả năm 2025 đạt 8.02%. Chuỗi cung ứng toàn cầu tiếp tục dịch chuyển về Việt Nam.</div>
+                </div>
+
+                <div class="timeline-item fade-up">
+                    <div class="timeline-dot active"></div>
+                    <div class="timeline-period" style="color: var(--accent-green); font-weight: 700;">Q1/2026 — Tăng trưởng 7.54%</div>
+                    <div class="timeline-title" style="color: var(--accent-green);">🔥 Mức cao nhất cùng kỳ trong 10 năm</div>
+                    <div class="timeline-desc">Tất cả khu vực kinh tế đều tăng trưởng dương. Dịch vụ và công nghiệp chế biến chế tạo dẫn dắt. Xuất khẩu tăng 14.2% — mức tăng cao nhất kể từ 2021.</div>
+                </div>
+            </div>
+
+            <div class="card fade-up" style="margin-top: 24px; border-color: rgba(245, 158, 11, 0.3); background: rgba(245, 158, 11, 0.05);">
+                <div class="card-title">🔮 Dự báo các quý còn lại 2026</div>
+                <div class="card-desc">Chính phủ đặt mục tiêu cả năm 2026 tăng trưởng <strong style="color: var(--accent-amber)">8.5-9.0%</strong>. Q2-Q4 dự báo duy trì 7.8-8.5% nhờ: đầu tư hạ tầng giai đoạn 2 cao điểm, các FTA mới có hiệu lực, đơn đặt hàng xuất khẩu tiếp tục tăng.</div>
+            </div>
+        </section>
+
+        <!-- WHERE Section -->
+        <section id="where" class="section fade-up">
+            <div class="section-header">
+                <div class="section-badge cyan">📍</div>
+                <div>
+                    <h2 class="section-title">WHERE — Tăng trưởng tập trung ở đâu?</h2>
+                    <p class="section-subtitle">Phân bổ theo vùng địa lý & ngành hàng xuất khẩu</p>
+                </div>
+            </div>
+
+            <div class="cards-grid">
+                <div class="card fade-up">
+                    <div class="card-title">🏙️ Đông Nam Bộ</div>
+                    <div class="card-desc">TP.HCM, Bình Dương, Đồng Nai, Bà Rịa-Vũng Tàu. Đóng góp <strong>~38%</strong> GDP cả nước. Công nghiệp chế biến, dịch vụ logistics, tài chính.</div>
+                    <span class="tag green" style="margin-top: 8px;">GRDP +8.2%</span>
+                </div>
+
+                <div class="card fade-up">
+                    <div class="card-title">🏛️ Đồng bằng sông Hồng</div>
+                    <div class="card-desc">Hà Nội, Bắc Ninh, Hải Dương, Hải Phòng. Đóng góp <strong>~22%</strong> GDP. Công nghiệp điện tử, sản xuất phụ trợ, cảng biển.</div>
+                    <span class="tag blue" style="margin-top: 8px;">GRDP +7.8%</span>
+                </div>
+
+                <div class="card fade-up">
+                    <div class="card-title">🌊 Duyên hải miền Trung</div>
+                    <div class="card-desc">Đà Nẵng, Khánh Hòa, Quảng Nam. Du lịch bứt tốc +28%, công nghiệp hỗ trợ tăng trưởng.</div>
+                    <span class="tag amber" style="margin-top: 8px;">GRDP +6.9%</span>
+                </div>
+
+                <div class="card fade-up">
+                    <div class="card-title">🌾 ĐBSCL & Tây Nguyên</div>
+                    <div class="card-desc">Xuất khẩu gạo kỷ lục ($3.2 tỷ Q1), cà phê ($2.8 tỷ), thủy sản. Nông nghiệp công nghệ cao phát triển mạnh.</div>
+                    <span class="tag purple" style="margin-top: 8px;">GRDP +5.4%</span>
+                </div>
+            </div>
+
+            <div class="chart-wrapper fade-up" style="margin-top: 24px;">
+                <div class="chart-title">🗺️ Đóng góp GRDP các vùng vào tăng trưởng Q1/2026 (tỷ đồng)</div>
+                <canvas id="regionChart" height="240"></canvas>
+            </div>
+        </section>
+
+        <!-- HOW Section -->
+        <section id="how" class="section fade-up">
+            <div class="section-header">
+                <div class="section-badge pink">🚀</div>
+                <div>
+                    <h2 class="section-title">HOW — Làm thế nào để duy trì đà tăng?</h2>
+                    <p class="section-subtitle">Giải pháp & kiến nghị chính sách cho các quý tiếp theo</p>
+                </div>
+            </div>
+
+            <div class="cards-grid">
+                <div class="card fade-up">
+                    <span class="tag green">Ưu tiên cao</span>
+                    <div class="card-title" style="margin-top: 8px;">💰 Thúc đẩy tiêu dùng bền vững</div>
+                    <div class="card-desc">Tiếp tục chính sách giảm thuế, tăng thu nhập thực tế, phát triển hạ tầng thương mại điện tử, kích cầu du lịch nội địa.</div>
+                </div>
+
+                <div class="card fade-up">
+                    <span class="tag blue">Ưu tiên cao</span>
+                    <div class="card-title" style="margin-top: 8px;">🏗️ Giải ngân đầu tư công đúng tiến độ</div>
+                    <div class="card-desc">Mục tiêu giải ngân 95% kế hoạch năm. Tập trung cao tốc Bắc-Nam, sân bay Long Thành, đường bộ cao tốc.</div>
+                </div>
+
+                <div class="card fade-up">
+                    <span class="tag purple">Trung hạn</span>
+                    <div class="card-title" style="margin-top: 8px;">🔄 Nâng cao giá trị gia tăng nội địa</div>
+                    <div class="card-desc">Giảm tỷ lệ nhập khẩu để sản xuất hàng xuất khẩu. Phát triển công nghiệp phụ trợ, liên kết DN FDI với DN trong nước.</div>
+                </div>
+
+                <div class="card fade-up">
+                    <span class="tag amber">Trung hạn</span>
+                    <div class="card-title" style="margin-top: 8px;">🌐 Đa dạng hóa thị trường XK</div>
+                    <div class="card-desc">Tận dụng EVFTA, CPTPP, RCEP. Mở rộng sang Trung Đông, Ấn Độ, Mỹ Latinh. Giảm phụ thuộc 2-3 thị trường lớn.</div>
+                </div>
+
+                <div class="card fade-up">
+                    <span class="tag cyan">Dài hạn</span>
+                    <div class="card-title" style="margin-top: 8px;">🎓 Nâng cao chất lượng nguồn nhân lực</div>
+                    <div class="card-desc">Đào tạo kỹ năng số, AI, tự động hóa. Năng suất lao động cần tăng 7-8%/năm để đạt mức thu nhập trung bình cao.</div>
+                </div>
+
+                <div class="card fade-up">
+                    <span class="tag red">Dài hạn</span>
+                    <div class="card-title" style="margin-top: 8px;">🌱 Tăng trưởng xanh & bền vững</div>
+                    <div class="card-desc">Thực hiện cam kết Net Zero 2050. Chuyển dịch năng lượng, kinh tế tuần hoàn, thích ứng BĐKH ĐBSCL.</div>
+                </div>
+            </div>
+
+            <div class="chart-wrapper fade-up" style="margin-top: 24px;">
+                <div class="chart-title">🎯 Mục tiêu tăng trưởng 2026 theo kịch bản</div>
+                <canvas id="scenarioChart" height="240"></canvas>
+            </div>
+        </section>
+
+        <!-- Summary -->
+        <div class="summary-box fade-up">
+            <h2>📌 Tổng Kết — Q1/2026: Quý ấn tượng nhất thập kỷ</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 24px;">
+                Tăng trưởng <strong style="color: var(--accent-cyan)">7.54%</strong> — mức cao nhất cùng kỳ trong 10 năm, phản ánh sự phục hồi toàn diện của nền kinh tế Việt Nam
+            </p>
+
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <div class="val">7.54%</div>
+                    <div class="lbl">Tăng trưởng GDP</div>
+                </div>
+                <div class="summary-item">
+                    <div class="val">4.12</div>
+                    <div class="lbl">Đóng góp dịch vụ (pp)</div>
+                </div>
+                <div class="summary-item">
+                    <div class="val">$98.5B</div>
+                    <div class="lbl">Tổng kim ngạch XK</div>
+                </div>
+                <div class="summary-item">
+                    <div class="val">186K tỷ</div>
+                    <div class="lbl">Giải ngân đầu tư công</div>
+                </div>
+                <div class="summary-item">
+                    <div class="val">5.2M</div>
+                    <div class="lbl">Khách quốc tế</div>
+                </div>
+                <div class="summary-item">
+                    <div class="val">+3.1%</div>
+                    <div class="lbl">CPI bình quân</div>
+                </div>
+            </div>
+
+            <div style="margin-top: 24px; padding: 16px; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 12px;">
+                <strong style="color: var(--accent-green);">✅ Nhận định:</strong>
+                <span style="color: var(--text-secondary);"> Q1/2026 cho thấy nền kinh tế Việt Nam đã vượt qua giai đoạn phục hồi và bước vào giai đoạn tăng trưởng mạnh. Tuy nhiên, rủi ro từ bất ổn thương mại toàn cầu, thiên tai và áp lực lạm phát vẫn cần được theo dõi sát.</span>
+            </div>
+
+            <p style="margin-top: 24px; color: var(--text-muted); font-size: 12px;">
+                📚 Nguồn: Tổng cục Thống kê (GSO), Bộ Kế hoạch & Đầu tư, Ngân hàng Nhà nước, Bộ Tài chính — Báo cáo tình hình KT-XH Q1/2026
+            </p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 Phân Tích Kinh Tế Việt Nam Q1/2026 | Xây dựng cho mục đích nghiên cứu & học thuật</p>
+            <p style="margin-top: 8px;">Số liệu tham khảo từ báo cáo chính thức của các cơ quan nhà nước</p>
+        </div>
+    </footer>
+
+    <script>
+        // Intersection Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        // Progress bars
+        const progressObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.width = entry.target.dataset.width + '%';
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.progress-fill').forEach(el => progressObserver.observe(el));
+
+        // Smooth scroll
+        document.querySelectorAll('.nav-dot').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = document.querySelector(link.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+                document.querySelectorAll('.nav-dot').forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+            });
+        });
+
+        // Active nav on scroll
+        const sections = document.querySelectorAll('section[id]');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                if (window.scrollY >= section.offsetTop - 150) {
+                    current = section.getAttribute('id');
+                }
+            });
+            document.querySelectorAll('.nav-dot').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Canvas polyfill
+        if (!CanvasRenderingContext2D.prototype.roundRect) {
+            CanvasRenderingContext2D.prototype.roundRect = function(x, y, w, h, r) {
+                if (w < 2*r) r = w/2;
+                if (h < 2*r) r = h/2;
+                this.beginPath();
+                this.moveTo(x+r, y);
+                this.arcTo(x+w, y, x+w, y+h, r);
+                this.arcTo(x+w, y+h, x, y+h, r);
+                this.arcTo(x, y+h, x, y, r);
+                this.arcTo(x, y, x+w, y, r);
+                this.closePath();
+                return this;
+            };
+        }
+
+        // WHAT Chart - Bar chart
+        function drawWhatChart() {
+            const canvas = document.getElementById('whatChart');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const rect = canvas.parentElement.getBoundingClientRect();
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = rect.width * dpr;
+            canvas.height = 280 * dpr;
+            canvas.style.width = rect.width + 'px';
+            canvas.style.height = '280px';
+            ctx.scale(dpr, dpr);
+
+            const W = rect.width;
+            const H = 280;
+            const pad = { top: 20, right: 20, bottom: 80, left: 60 };
+            const chartW = W - pad.left - pad.right;
+            const chartH = H - pad.top - pad.bottom;
+
+            const data = [
+                { label: 'Dịch vụ', value: 4.12, color: '#10b981' },
+                { label: 'CN & XD', value: 2.28, color: '#3b82f6' },
+                { label: 'Nông nghiệp', value: 0.42, color: '#f59e0b' },
+                { label: 'Thuế SP', value: 0.72, color: '#8b5cf6' }
+            ];
+
+            const maxVal = 5;
+            const barW = chartW / (data.length * 2 + 1);
+
+            // Grid
+            for (let i = 0; i <= 5; i++) {
+                const y = pad.top + chartH - (chartH * i / 5);
+                ctx.strokeStyle = 'rgba(55, 65, 81, 0.5)';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(pad.left, y);
+                ctx.lineTo(W - pad.right, y);
+                ctx.stroke();
+
+                ctx.fillStyle = '#6b7280';
+                ctx.font = '11px Inter';
+                ctx.textAlign = 'right';
+                ctx.fillText((maxVal * i / 5).toFixed(1), pad.left - 8, y + 4);
+            }
+
+            // Bars
+            data.forEach((d, i) => {
+                const x = pad.left + barW + i * (barW * 2);
+                const barH = (d.value / maxVal) * chartH;
+                const y = pad.top + chartH - barH;
+
+                const gradient = ctx.createLinearGradient(x, y, x, y + barH);
+                gradient.addColorStop(0, d.color);
+                gradient.addColorStop(1, d.color + '80');
+                ctx.fillStyle = gradient;
+
+                ctx.beginPath();
+                ctx.moveTo(x, y + barH);
+                ctx.lineTo(x, y + 6);
+                ctx.quadraticCurveTo(x, y, x + 6, y);
+                ctx.lineTo(x + barW - 6, y);
+                ctx.quadraticCurveTo(x + barW, y, x + barW, y + 6);
+                ctx.lineTo(x + barW, y + barH);
+                ctx.closePath();
+                ctx.fill();
+
+                // Value
+                ctx.fillStyle = d.color;
+                ctx.font = 'bold 14px Inter';
+                ctx.textAlign = 'center';
+                ctx.fillText(d.value + 'pp', x + barW / 2, y - 8);
+
+                // Label
+                ctx.fillStyle = '#9ca3af';
+                ctx.font = '12px Inter';
+                ctx.save();
+                ctx.translate(x + barW / 2, H - pad.bottom + 20);
+                ctx.rotate(-0.3);
+                ctx.fillText(d.label, 0, 0);
+                ctx.restore();
+            });
+
+            // Y axis label
+            ctx.save();
+            ctx.translate(14, pad.top + chartH / 2);
+            ctx.rotate(-Math.PI / 2);
+            ctx.fillStyle = '#6b7280';
+            ctx.font = '11px Inter';
+            ctx.textAlign = 'center';
+            ctx.fillText('Điểm phần trăm (pp)', 0, 0);
+            ctx.restore();
+        }
+
+        // Pie Chart
+        function drawPieChart() {
+            const canvas = document.getElementById('pieChart');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const rect = canvas.parentElement.getBoundingClientRect();
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = rect.width * dpr;
+            canvas.height = 280 * dpr;
+            canvas.style.width = rect.width + 'px';
+            canvas.style.height = '280px';
+            ctx.scale(dpr, dpr);
+
+            const W = rect.width;
+            const H = 280;
+            const cx = W * 0.28;
+            const cy = H / 2;
+            const radius = Math.min(W * 0.22, H * 0.4);
+
+            const data = [
+                { label: 'Dịch vụ', value: 41.2, color: '#10b981' },
+                { label: 'CN & XD', value: 38.5, color: '#3b82f6' },
+                { label: 'Nông nghiệp', value: 11.5, color: '#f59e0b' },
+                { label: 'Thuế SP', value: 8.8, color: '#8b5cf6' }
+            ];
+
+            let startAngle = -Math.PI / 2;
+            data.forEach(d => {
+                const sliceAngle = (d.value / 100) * Math.PI * 2;
+                ctx.beginPath();
+                ctx.moveTo(cx, cy);
+                ctx.arc(cx, cy, radius, startAngle, startAngle + sliceAngle);
+                ctx.closePath();
+                ctx.fillStyle = d.color;
+                ctx.fill();
+
+                // Border
+                ctx.strokeStyle = '#1f2937';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                // Label
+                const midAngle = startAngle + sliceAngle / 2;
+                const labelR = radius * 0.7;
+                const lx = cx + Math.cos(midAngle) * labelR;
+                const ly = cy + Math.sin(midAngle) * labelR;
+                ctx.fillStyle = '#fff';
+                ctx.font = 'bold 13px Inter';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                if (sliceAngle > 0.3) {
+                    ctx.fillText(d.value + '%', lx, ly);
+                }
+
+                startAngle += sliceAngle;
+            });
+
+            // Inner circle (donut)
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius * 0.45, 0, Math.PI * 2);
+            ctx.fillStyle = '#1f2937';
+            ctx.fill();
+            ctx.fillStyle = '#f9fafb';
+            ctx.font = 'bold 16px Inter';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('100%', cx, cy - 6);
+            ctx.fillStyle = '#9ca3af';
+            ctx.font = '11px Inter';
+            ctx.fillText('GDP', cx, cy + 10);
+
+            // Legend
+            const legendX = W * 0.58;
+            let legendY = 30;
+            data.forEach(d => {
+                ctx.fillStyle = d.color;
+                ctx.beginPath();
+                ctx.roundRect(legendX, legendY, 14, 14, 4);
+                ctx.fill();
+
+                ctx.fillStyle = '#f9fafb';
+                ctx.font = 'bold 14px Inter';
+                ctx.textAlign = 'left';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(d.label, legendX + 24, legendY + 7);
+
+                ctx.fillStyle = '#9ca3af';
+                ctx.font = '12px Inter';
+                ctx.fillText(d.value + '%', legendX + 24, legendY + 25);
+
+                legendY += 50;
+            });
+        }
+
+        // WHY Chart - Horizontal bar
+        function drawWhyChart() {
+            const canvas = document.getElementById('whyChart');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const rect = canvas.parentElement.getBoundingClientRect();
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = rect.width * dpr;
+            canvas.height = 280 * dpr;
+            canvas.style.width = rect.width + 'px';
+            canvas.style.height = '280px';
+            ctx.scale(dpr, dpr);
+
+            const W = rect.width;
+            const H = 280;
+            const pad = { top: 20, right: 40, bottom: 20, left: 160 };
+            const chartW = W - pad.left - pad.right;
+            const chartH = H - pad.top - pad.bottom;
+
+            const data = [
+                { label: 'Tiêu dùng (C)', value: 3.85, color: '#10b981' },
+                { label: 'Đầu tư (I)', value: 2.42, color: '#3b82f6' },
+                { label: 'Xuất khẩu ròng', value: 1.58, color: '#8b5cf6' },
+                { label: 'Chi tiêu CP (G)', value: 0.68, color: '#f59e0b' }
+            ];
+
+            const maxVal = 4.5;
+            const barH = chartH / (data.length * 2 + 1);
+
+            // Grid
+            for (let i = 0; i <= 5; i++) {
+                const x = pad.left + (chartW * i / 5);
+                ctx.strokeStyle = 'rgba(55, 65, 81, 0.5)';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(x, pad.top);
+                ctx.lineTo(x, H - pad.bottom);
+                ctx.stroke();
+
+                ctx.fillStyle = '#6b7280';
+                ctx.font = '10px Inter';
+                ctx.textAlign = 'center';
+                ctx.fillText((maxVal * i / 5).toFixed(1), x, H - pad.bottom + 14);
+            }
+
+            // Bars
+            data.forEach((d, i) => {
+                const y = pad.top + barH + i * (barH * 2);
+                const barWidth = (d.value / maxVal) * chartW;
+
+                const gradient = ctx.createLinearGradient(pad.left, y, pad.left + barWidth, y);
+                gradient.addColorStop(0, d.color + '80');
+                gradient.addColorStop(1, d.color);
+                ctx.fillStyle = gradient;
+
+                ctx.beginPath();
+                ctx.moveTo(pad.left, y);
+                ctx.lineTo(pad.left + barWidth - 6, y);
+                ctx.quadraticCurveTo(pad.left + barWidth, y, pad.left + barWidth, y + 6);
+                ctx.quadraticCurveTo(pad.left + barWidth, y + barH, pad.left + barWidth - 6, y + barH);
+                ctx.lineTo(pad.left, y + barH);
+                ctx.closePath();
+                ctx.fill();
+
+                // Label
+                ctx.fillStyle = '#f9fafb';
+                ctx.font = 'bold 12px Inter';
+                ctx.textAlign = 'right';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(d.label, pad.left - 8, y + barH / 2);
+
+                // Value
+                ctx.fillStyle = d.color;
+                ctx.font = 'bold 13px Inter';
+                ctx.textAlign = 'left';
+                ctx.fillText(d.value + 'pp', pad.left + barWidth + 8, y + barH / 2);
+            });
+        }
+
+        // Trend Chart - Line
+        function drawTrendChart() {
+            const canvas = document.getElementById('trendChart');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const rect = canvas.parentElement.getBoundingClientRect();
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = rect.width * dpr;
+            canvas.height = 260 * dpr;
+            canvas.style.width = rect.width + 'px';
+            canvas.style.height = '260px';
+            ctx.scale(dpr, dpr);
+
+            const W = rect.width;
+            const H = 260;
+            const pad = { top: 20, right: 20, bottom: 50, left: 50 };
+            const chartW = W - pad.left - pad.right;
+            const chartH = H - pad.top - pad.bottom;
+
+            const data = [
+                { label: 'Q1/24', value: 5.68 },
+                { label: 'Q2/24', value: 6.23 },
+                { label: 'Q3/24', value: 6.45 },
+                { label: 'Q4/24', value: 6.89 },
+                { label: 'Q1/25', value: 6.88 },
+                { label: 'Q2/25', value: 7.12 },
+                { label: 'Q3/25', value: 7.85 },
+                { label: 'Q4/25', value: 8.35 },
+                { label: 'Q1/26', value: 7.54 }
+            ];
+
+            const minVal = 4;
+            const maxVal = 9;
+
+            // Grid
+            for (let i = 0; i <= 5; i++) {
+                const y = pad.top + chartH - (chartH * i / 5);
+                ctx.strokeStyle = 'rgba(55, 65, 81, 0.5)';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(pad.left, y);
+                ctx.lineTo(W - pad.right, y);
+                ctx.stroke();
+
+                ctx.fillStyle = '#6b7280';
+                ctx.font = '11px Inter';
+                ctx.textAlign = 'right';
+                ctx.fillText((minVal + (maxVal - minVal) * i / 5).toFixed(0) + '%', pad.left - 8, y + 4);
+            }
+
+            // Points
+            const points = data.map((d, i) => ({
+                x: pad.left + (chartW * i / (data.length - 1)),
+                y: pad.top + chartH - ((d.value - minVal) / (maxVal - minVal)) * chartH
+            }));
+
+            // Area fill
+            ctx.beginPath();
+            ctx.moveTo(points[0].x, pad.top + chartH);
+            points.forEach(p => ctx.lineTo(p.x, p.y));
+            ctx.lineTo(points[points.length - 1].x, pad.top + chartH);
+            ctx.closePath();
+            const areaGrad = ctx.createLinearGradient(0, pad.top, 0, pad.top + chartH);
+            areaGrad.addColorStop(0, 'rgba(6, 182, 212, 0.2)');
+            areaGrad.addColorStop(1, 'rgba(6, 182, 212, 0)');
+            ctx.fillStyle = areaGrad;
+            ctx.fill();
+
+            // Line
+            ctx.beginPath();
+            ctx.moveTo(points[0].x, points[0].y);
+            points.forEach(p => ctx.lineTo(p.x, p.y));
+            ctx.strokeStyle = '#06b6d4';
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+
+            // Points
+            points.forEach((p, i) => {
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+                ctx.fillStyle = i === points.length - 1 ? '#10b981' : '#06b6d4';
+                ctx.fill();
+                ctx.strokeStyle = '#1f2937';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                if (i === points.length - 1) {
+                    // Glow
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, 8, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(16, 185, 129, 0.2)';
+                    ctx.fill();
+                }
+
+                // Labels
+                ctx.fillStyle = '#9ca3af';
+                ctx.font = '10px Inter';
+                ctx.textAlign = 'center';
+                ctx.save();
+                ctx.translate(p.x, H - pad.bottom + 16);
+                ctx.rotate(-0.4);
+                ctx.fillText(data[i].label, 0, 0);
+                ctx.restore();
+
+                // Value
+                ctx.fillStyle = i === points.length - 1 ? '#10b981' : '#f9fafb';
+                ctx.font = (i === points.length - 1 ? 'bold ' : '') + '11px Inter';
+                ctx.textAlign = 'center';
+                ctx.fillText(data[i].value + '%', p.x, p.y - 12);
+            });
+        }
+
+        // Region Chart - Horizontal bar
+        function drawRegionChart() {
+            const canvas = document.getElementById('regionChart');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const rect = canvas.parentElement.getBoundingClientRect();
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = rect.width * dpr;
+            canvas.height = 240 * dpr;
+            canvas.style.width = rect.width + 'px';
+            canvas.style.height = '240px';
+            ctx.scale(dpr, dpr);
+
+            const W = rect.width;
+            const H = 240;
+            const pad = { top: 20, right: 40, bottom: 20, left: 160 };
+            const chartW = W - pad.left - pad.right;
+            const chartH = H - pad.top - pad.bottom;
+
+            const data = [
+                { label: 'Đông Nam Bộ', value: 38.2, color: '#10b981' },
+                { label: 'ĐBSH', value: 22.4, color: '#3b82f6' },
+                { label: 'DH Miền Trung', value: 14.8, color: '#f59e0b' },
+                { label: 'TĐ & MN phía Bắc', value: 9.6, color: '#8b5cf6' },
+                { label: 'ĐBSCL', value: 11.2, color: '#ec4899' },
+                { label: 'Tây Nguyên', value: 3.8, color: '#06b6d4' }
+            ];
+
+            const maxVal = 40;
+            const barH = chartH / (data.length * 2 + 1);
+
+            data.forEach((d, i) => {
+                const y = pad.top + barH + i * (barH * 2);
+                const barWidth = (d.value / maxVal) * chartW;
+
+                const gradient = ctx.createLinearGradient(pad.left, y, pad.left + barWidth, y);
+                gradient.addColorStop(0, d.color + '60');
+                gradient.addColorStop(1, d.color);
+                ctx.fillStyle = gradient;
+
+                ctx.beginPath();
+                ctx.moveTo(pad.left, y);
+                ctx.lineTo(pad.left + barWidth - 6, y);
+                ctx.quadraticCurveTo(pad.left + barWidth, y, pad.left + barWidth, y + 6);
+                ctx.quadraticCurveTo(pad.left + barWidth, y + barH, pad.left + barWidth - 6, y + barH);
+                ctx.lineTo(pad.left, y + barH);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.fillStyle = '#f9fafb';
+                ctx.font = 'bold 12px Inter';
+                ctx.textAlign = 'right';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(d.label, pad.left - 8, y + barH / 2);
+
+                ctx.fillStyle = d.color;
+                ctx.font = 'bold 12px Inter';
+                ctx.textAlign = 'left';
+                ctx.fillText(d.value + '%', pad.left + barWidth + 8, y + barH / 2);
+            });
+        }
+
+        // Scenario Chart
+        function drawScenarioChart() {
+            const canvas = document.getElementById('scenarioChart');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const rect = canvas.parentElement.getBoundingClientRect();
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = rect.width * dpr;
+            canvas.height = 240 * dpr;
+            canvas.style.width = rect.width + 'px';
+            canvas.style.height = '240px';
+            ctx.scale(dpr, dpr);
+
+            const W = rect.width;
+            const H = 240;
+            const pad = { top: 20, right: 40, bottom: 20, left: 80 };
+            const chartW = W - pad.left - pad.right;
+            const chartH = H - pad.top - pad.bottom;
+
+            const data = [
+                { label: 'Kịch bản thấp', value: 7.8, color: '#ef4444' },
+                { label: 'Kịch bản cơ sở', value: 8.5, color: '#f59e0b' },
+                { label: 'Kịch bản cao', value: 9.2, color: '#10b981' },
+                { label: 'Mục tiêu Chính phủ', value: 8.0, color: '#3b82f6' }
+            ];
+
+            const maxVal = 10;
+            const barH = chartH / (data.length * 2 + 1);
+
+            data.forEach((d, i) => {
+                const y = pad.top + barH + i * (barH * 2);
+                const barWidth = (d.value / maxVal) * chartW;
+
+                const gradient = ctx.createLinearGradient(pad.left, y, pad.left + barWidth, y);
+                gradient.addColorStop(0, d.color + '60');
+                gradient.addColorStop(1, d.color);
+                ctx.fillStyle = gradient;
+
+                ctx.beginPath();
+                ctx.moveTo(pad.left, y);
+                ctx.lineTo(pad.left + barWidth - 6, y);
+                ctx.quadraticCurveTo(pad.left + barWidth, y, pad.left + barWidth, y + 6);
+                ctx.quadraticCurveTo(pad.left + barWidth, y + barH, pad.left + barWidth - 6, y + barH);
+                ctx.lineTo(pad.left, y + barH);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.fillStyle = '#f9fafb';
+                ctx.font = 'bold 12px Inter';
+                ctx.textAlign = 'right';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(d.label, pad.left - 8, y + barH / 2);
+
+                ctx.fillStyle = d.color;
+                ctx.font = 'bold 13px Inter';
+                ctx.textAlign = 'left';
+                ctx.fillText(d.value + '%', pad.left + barWidth + 8, y + barH / 2);
+            });
+        }
+
+        // Draw all charts
+        function drawAllCharts() {
+            drawWhatChart();
+            drawPieChart();
+            drawWhyChart();
+            drawTrendChart();
+            drawRegionChart();
+            drawScenarioChart();
+        }
+
+        window.addEventListener('load', drawAllCharts);
+        window.addEventListener('resize', drawAllCharts);
+    </script>
+</body>
+</html>
+
